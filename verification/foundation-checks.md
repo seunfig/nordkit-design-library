@@ -1,50 +1,54 @@
-# Foundations · NOR-46 · interim record · 2027-01-01
+# Foundations · [NOR-46](https://linear.app/nordkit/issue/NOR-46)
 
-Original run: Nordcraft Kit `start` · [Playground → Foundations](https://start-nordcraftkit.nordcraft.site/playground) · [parent](https://linear.app/nordkit/issue/NOR-35). Live DOM readings displayed in editor captures, not production browser sign-off. OS Dark, root Dark, standard motion, non-coarse pointer. No keyboard or touch input synthesized. Browser and OS versions unknown.
+Review record · 2027-01-02 · [Parent NOR-35](https://linear.app/nordkit/issue/NOR-35). Sampled results, not release approval or a WCAG audit.
 
-## Follow-up: Nordkit DL
+## Scope and structure
 
-Nordcraft `start` showed no differences from `main`. Both contain `watchFoundations`, `nk-foundation-checks` and `nk-foundation-preview`. This establishes current parity, not the original edit branch. The preview is mounted in the Foundations section of `nk-playground`.
+The [original Nordcraft Kit run](https://start-nordcraftkit.nordcraft.site/playground) on `start` used editor captures of live DOM readings on 2027-01-01. Follow-up: [Nordkit DL `start` → Playground → Foundations](https://start-nordkitdl.nordcraft.site/playground), owner screenshots and linked manual acceptance records. Browser and OS versions were not recorded. No input was synthesized in the editor.
 
-The 640 Default and 639 Compact capture attempts yielded no readable panel values for transcription. Do not fill either row from expected sizes. For a repeatable check:
+Nordkit DL `start` matched `main` at review, not proof of the original edit branch. Validation found no issues in `watchFoundations`, `nk-foundation-checks`, `nk-foundation-preview` or `nk-playground`. See the [token inventory, aliases and source differences](foundation-tokens.md).
 
-1. Use Resting at 100% zoom with a 16px browser default and 16px document root. The media query uses 40rem; record any different font settings.
-2. At 639 and 640 CSS px, run both densities without changing state. Confirm the panel's reported viewport and density, not just the editor width. Both missing cases expect 32px, so a height alone cannot identify the case.
-3. Save the environment line and both mode reports. Record all three actual heights, target height and sampled overflow separately. Compare each density across widths. Keep the simulated invalid run separate.
+## Geometry and visual checks
 
-## Structural review
+[06D evidence](https://linear.app/nordkit/issue/NOR-43). Outer CSS heights in both pinned modes, including borders. Title uses one border box. Disclosure is native, not the reusable Button. Target measures its centered transparent child, not all controls. Panel readings used a non-coarse pointer. A dash means unrecorded, not zero.
 
-[06A](https://linear.app/nordkit/issue/NOR-39) accepted 244 primitive colors, excluding proposed alphas. [06B](https://linear.app/nordkit/issue/NOR-44) records 25 neutral preset roles in two modes, coss aede69db2617f2db280be19bc2628630eafe0517 (dark background/popover 5%/2% rather than website 4%/4%). Light fallback and light preference, Dark dark preference. Supporting text is an additional semantic treatment, not a preset change. Earlier inventory: [14 typography tokens](https://linear.app/nordkit/issue/NOR-45), [28 lengths](https://linear.app/nordkit/issue/NOR-43), [12 interaction tokens](https://linear.app/nordkit/issue/NOR-42). Keep palette colors stable, vary semantic aliases, use stronger foreground outline alongside the ring. Preserve the path when mapping grouped names (e.g. Nordcraft `--nk--color--surface--foreground` → reference `nk/color/surface/foreground`); no Cape synchronization verified. [06F](https://linear.app/nordkit/issue/NOR-41) covers composition contracts, not runtime acceptance. Measurement action, panel, specimen and playground validated cleanly.
+| CSS viewport | Density and state | Expected | Title / disclosure / UI input | Target | Sample overflow | Source |
+|---:|---|---:|---|---:|---|---|
+| 639 | Default, resting | 36 | 36 / 36 / 36 | 44 | No | Original panel |
+| 640 | Default, resting | 32 | ~32 / 32 / — | — | — | 06D snapshots only |
+| 639 | Compact, resting, reduced motion | 32 | 32 / 32 / 32 | 44 | No | Jan 2, 00:02:08 |
+| 639 | Compact, simulated focused invalid | 32 | 32 / 32 / 32 | 44 | No | Jan 1, 23:56:01 |
+| 640 | Compact, simulated focused invalid | 28 | 28 / 28 / 28 | 44 | No | Original panel |
+| 900 | Default, resting, Chrome 200% | 32 | 32 / 32 / 32 | 44 | No | Jan 2, 00:20:30 and unobstructed view |
 
-## Geometry and visual evidence
+The stacked 639px samples and side-by-side 1820px Compact samples show wrapping and separation between modes. At 1820px the playground shell changes while the specimens stay pinned; both annotated views report OS Dark / root Dark. This is not by itself proof of OS switching. See [06B](https://linear.app/nordkit/issue/NOR-44) for the separate manual check.
 
-Outer CSS heights, both Light and Dark. The specimen uses one border box. Disclosure uses a centered transparent child for a measurable target. Height does not establish physical activation. Only transcribed readings count as measured here.
+**Remaining geometry evidence:** at 100% zoom, 16px browser default and document root, capture 640 CSS px, Default, Resting. Record the environment line, both mode panels, all three heights, target and overflow. The breakpoint is 40rem. Neither 639 Compact nor 900 Default proves 640 Default, even though all expect 32px.
 
-| Width | Density | Expected | Title / disclosure / reusable input | Target |
-|---|---|---:|---|---:|
-|639|Default|36|36 / 36 / 36|44|
-|640|Default|32|confirm in browser|—|
-|639|Compact|32|confirm in browser|—|
-|640|Compact, simulated invalid|28|28 / 28 / 28|44|
+## Runtime and visual acceptance
 
-No sampled overflow reported for the two recorded combinations. Stacked samples near 40rem. Loaded face inventory: Inter 400/500/600, DM Mono 400/500. Not proof of glyph selection.
+- [06C](https://linear.app/nordkit/issue/NOR-45): panel loaded Inter 400/500/600 and DM Mono 400/500. Chrome Rendered Fonts independently shows network resources Inter-Regular_SemiBold (13 glyphs, 00:17:52) and DMMono-Medium (25, 00:19:01). Other weights were not individually inspected. Chrome menu and owner confirm 200% zoom; no visible clipping in the supplied samples. Earlier 320px specimen showed heading and helper wrapping.
+- [06E](https://linear.app/nordkit/issue/NOR-42): owner confirmed keyboard and pointer checks including Tab skipping the disabled Title. Disabled view (00:03:31) dims the field without dimming the label or disclosure. Focused invalid (00:03:47) shows a separate outline, red edge and error text. Pressed disclosure loses elevation. Use Resting for live focus checks.
+- Standard motion reported 0.15s / 0.15s; OS Reduce Motion at 639 Compact Resting reported 0s / 0s in both modes. These are reported durations, not frame timing. Editor animation suppression alone is not evidence.
+- [06D](https://linear.app/nordkit/issue/NOR-43) records separate manual physical touch activation. Panel height alone cannot establish hit testing or edge coverage.
 
 ## Contrast evidence
 
-639 default, resting unless specified. Approximate sRGB ratios from computed flat layers composited on canvas, not pixels or a WCAG audit. Text threshold 4.5, edge/outline 3. No gradients, shadows or antialiasing measured. Status text is on the popover, not on matching solid fills.
+Ratios to 1 from computed flat layers composited on an sRGB canvas. Resting samples: 639 Default and 639 Compact. Invalid samples: 639/640 Compact. Status text is on the popover, not matching solid fills.
 
 | Sample | Light | Dark |
 |---|---:|---:|
-|Card helper|5.57|5.97|
-|Primary button|14.50|13.88|
-|Title input text|15.13|14.77|
-|Input outer edge against card|3.90|5.90|
-|Success / info|5.36 / 6.83|8.88 / 6.52|
-|Warning / error|5.03 / 6.42|10.00 / 5.96|
-|Simulated invalid outline at 640 compact|15.13|15.80|
+| Card helper | 5.57 | 5.97 |
+| Primary button | 14.50 | 13.88 |
+| Title input text | 15.13 | 14.77 |
+| Resting outer edge against card | 3.90 | 5.90 |
+| Invalid edge | 6.42 | 5.96 |
+| Simulated invalid outline | 15.13 | 15.80 |
+| Success / info | 5.36 / 6.83 | 8.88 / 6.52 |
+| Warning / error | 5.03 / 6.42 | 10.00 / 5.96 |
 
-## Outstanding evidence
+Reported samples exceed the panel thresholds (text 4.5, edge/outline 3). No numeric placeholder result or live keyboard outline ratio. Gradients, shadows, antialiasing and group opacity are not assessed. Independent contrast verification remains open.
 
-Record device, browser, width, mode, input method and observed result. Use Resting for interactions. Check OS Light and Dark against root (the two panels remain pinned), inspect Rendered Fonts on heading and code, zoom to 200%, Tab and Shift+Tab through Title and disclosure, toggle with Enter, Space and pointer, verify disabled skipping and invalid focus, compare motion with OS Reduce Motion on/off. Editor snapshots suppress transitions; 0s here is not evidence. Tap both target edges on a coarse device. No repeat of [Dialog](https://linear.app/nordkit/issue/NOR-36) needed.
+## Handoff
 
-[08](https://linear.app/nordkit/issue/NOR-37) retains actual form submit/reset, validation associations, loading, error and control reuse checks. Review cross-platform inventory and Tailwind provenance/notice obligations before distribution. No release or foundation closure implied.
+Review the missing panel evidence, cross-platform mapping and [distribution notices](../docs/references/tailwindcss.md) before sign-off. [06F](https://linear.app/nordkit/issue/NOR-41) approves contracts, not runtime integration. [NOR-37](https://linear.app/nordkit/issue/NOR-37) owns actual form submit/reset, validation associations, integrated keyboard navigation, loading, error and control reuse checks. No repeat of [Dialog](https://linear.app/nordkit/issue/NOR-36) required here.
