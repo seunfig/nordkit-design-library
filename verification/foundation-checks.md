@@ -1,6 +1,16 @@
 # Foundations · NOR-46 · interim record · 2027-01-01
 
-Nordcraft Kit `start` · [Playground → Foundations](https://start-nordcraftkit.nordcraft.site/playground) · [parent](https://linear.app/nordkit/issue/NOR-35). Live DOM readings displayed in editor captures, not production browser sign-off. OS Dark, root Dark, standard motion, non-coarse pointer. No keyboard or touch input synthesized. Browser and OS versions unknown.
+Original run: Nordcraft Kit `start` · [Playground → Foundations](https://start-nordcraftkit.nordcraft.site/playground) · [parent](https://linear.app/nordkit/issue/NOR-35). Live DOM readings displayed in editor captures, not production browser sign-off. OS Dark, root Dark, standard motion, non-coarse pointer. No keyboard or touch input synthesized. Browser and OS versions unknown.
+
+## Follow-up: Nordkit DL
+
+Nordcraft `start` showed no differences from `main`. Both contain `watchFoundations`, `nk-foundation-checks` and `nk-foundation-preview`. This establishes current parity, not the original edit branch. The preview is mounted in the Foundations section of `nk-playground`.
+
+The 640 Default and 639 Compact capture attempts yielded no readable panel values for transcription. Do not fill either row from expected sizes. For a repeatable check:
+
+1. Use Resting at 100% zoom with a 16px browser default and 16px document root. The media query uses 40rem; record any different font settings.
+2. At 639 and 640 CSS px, run both densities without changing state. Confirm the panel's reported viewport and density, not just the editor width. Both missing cases expect 32px, so a height alone cannot identify the case.
+3. Save the environment line and both mode reports. Record all three actual heights, target height and sampled overflow separately. Compare each density across widths. Keep the simulated invalid run separate.
 
 ## Structural review
 
