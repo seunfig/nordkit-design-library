@@ -26,6 +26,7 @@ Foundations → Behavior Primitives → Components → Particles → Blocks → 
 
 ## Repository map
 
+- [`docs/README.md`](docs/README.md): central documentation index and authoritative Linear references.
 - `docs/product/`: vision and scope.
 - `docs/architecture/`: engineering principles and system boundaries.
 - `docs/decisions/`: architecture decision records.
