@@ -29,8 +29,23 @@ The tester confirmed both manual runs separately from the Nordkit run.
 
 Both runs covered Enter and Space, Tab and Shift+Tab containment, nested opening and positioning, Escape and focus restoration, outside dismissal, scroll locking and restoration, switching themes while open and five consecutive open/close cycles. The five historical Light screenshots are not full payload traces or exact counts for these runs.
 
-## NOR-52 — Button inspection, not activation tests
+## NOR-36 — installed provider and Dialog contract
 
-- Action mode passes disabled or loading to Spark and guards click forwarding. Spark can prefer a supplied trigger-context disabled value. Verify the rendered disabled state and absence of dialog opening, not just absence of a forwarded click.
-- Only a nonblank destination selects an anchor. Disabled links omit the destination and suppress forwarding. Loading alone does **not** disable navigation. Confirm intended link behavior before changing it.
-- At 375px the combined disabled/loading scenario showed a centered spinner and the outline link showed a bordered label. These are resting-state spot checks only. Still exercise pointer and keyboard activation, real navigation and the remaining variants before milestone sign-off.
+Source inspection, Spark Core labelled 1.4.4. Mount one `nk-provider` around the page. Its `sc-provider` tracks open modals and coordinates body overflow and scrollbar compensation. It does not own page navigation, application state or theme selection. The manual portal theme result applies to this fixture, not every portal.
+
+- `sc-dialog-root` accepts open, default-open and modal. The proof controls open from the boolean `isOpen` in `onOpenChange`, not from clicks. The portal wraps the overlay; content exposes role, labelling, description and autofocus options. Outside click, Escape and transition events belong to content. The logs capture transition completion, not full native event payloads.
+- Spark Button renders its ID and registers that same ID on load with trigger and close contexts. Trigger context supplies dialog ARIA and can override disabled. Dialog close uses a separate close context. The corrected [action branch](../docs/architecture/button-composition.md) restores this path without a Nordkit dialog handler or provider change. No new composition ADR needed for this correction.
+
+## NOR-52 — Button view, Light manual regression
+
+[Button counters and open snapshot](https://imagedelivery.net/ZIty0Vhmkm0nD-fBKJrTZQ/2d7e3cc5-35d3-48e7-89b7-6f54300e6c00/public). The tester confirmed two intentional activations per enabled control.
+
+| Check | Result |
+| --- | --- |
+| Enabled action, enabled jump link and each of seven variants | Two clicks each. The link counter alone does not establish the scroll destination. |
+| Disabled and loading actions, disabled link | Zero clicks. Tester confirmed Tab from Enabled skipped both blocked actions and reached Jump to triggers. |
+| Enabled dialog trigger | Two clicks, two opens, two closes. While expanded, the controlled ID resolved to a dialog; popup type dialog. After dismissal expanded was false and the target was absent. |
+| Disabled and loading dialog triggers | Native disabled true, zero clicks, opens and closes; no controlled ID before first open. |
+| Nested Nordkit in D | [Retest log](spark-provider-and-dialog.md) shows one nested click, one open change and one close change followed by parent dismissal. Separate from the two parent cycles. |
+
+Only nonblank destinations select an anchor. Disabled links omit href and suppress forwarding; loading alone does not block navigation. At 375px the combined disabled/loading spinner and outline link were visually checked. An earlier editor preview reported native disabled false on standalone actions; the manual focus and activation results establish behavior, not a new DOM reading for those two controls. No duplicate effects were observed. Private listener timing, nested live ID matching and compatibility beyond this Dialog composition were not measured.
