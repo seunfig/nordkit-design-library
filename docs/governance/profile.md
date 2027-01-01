@@ -1,6 +1,6 @@
 # Nordkit design-system profile · nordkit r1
 
-[NOR-34](https://linear.app/nordkit/issue/NOR-34) · [Authoring project](https://editor.nordcraft.com/projects/b82c24dd/branches/start/components/Homepage) · [Instructions to install](project-instructions.md)
+[NOR-34](https://linear.app/nordkit/issue/NOR-34) · [Authoring project](https://editor.nordcraft.com/projects/b82c24dd/branches/start/components/Homepage) · [Instruction source](project-instructions.md)
 
 Initial configuration record, no prior revision. Basis: owner decisions, live editor inspection, merged governance and [audit](../references/coss-audit/README.md). Git history records author and date. Not approval to implement or distribute components.
 
@@ -12,7 +12,7 @@ Initial configuration record, no prior revision. Basis: owner decisions, live ed
 
 ## Live baseline vs proposals
 
-NORDKIT DESIGN LIBRARY, project b82c24dd, branch start. Dedicated authoring project, not Nordkit18. Project-owned files at inspection: Homepage and Default theme; no local wrappers yet. Workspace owner not independently confirmed. Native authoring and clipboard transfer require separate agreements.
+NORDKIT DESIGN LIBRARY, project b82c24dd, branch start. Dedicated authoring project, not Nordkit18. Homepage, Default theme and a standalone documentation component, nk-agent-guide. No local UI wrappers yet. Workspace owner not independently confirmed. Native authoring and clipboard transfer require separate agreements.
 
 | Area | Recorded decision or outstanding choice |
 | --- | --- |
@@ -26,6 +26,6 @@ NORDKIT DESIGN LIBRARY, project b82c24dd, branch start. Dedicated authoring proj
 
 1. Linear records intent, acceptance and outstanding decisions. Link the GitHub profile and review, not a duplicate token store.
 2. GitHub stores contracts, provenance, decisions and verification links. Nordcraft owns live behavior and implementation. Compare manually; no source transfer implied.
-3. Cape supplies editable visual comparisons after connection and target verification. Record project, frame and state links in the review. No Cape project verified yet. Screenshots do not establish runtime parity.
-4. After adoption, save the instruction text as always-loaded project guidance. Start a new chat and ask: “Discovery only: assess a project card with a labelled input and submit action. Show the source pins and responsibility matrix. Make no changes.” Verify the skills SHA, reuse evidence, behavior owners and gaps. Attach result to NOR-34.
+3. Cape connection verified: Nordkit Design Library - NEW (01MB91XF8BZBBPH0XZ7FFZZBB7), Page 1 (RWNK), no frames at inspection. Do not use the old project. Record future frame and state links in the review. Screenshots do not establish runtime parity.
+4. Start a new chat and ask: “Read nk-agent-guide as project context. Discovery only: assess a project card with a labelled input and submit action. Show the source pins and responsibility matrix. Make no changes.” Verify the skills SHA, reuse evidence, behavior owners and gaps. Attach result to NOR-34. This tests explicit retrieval, not automatic loading.
 5. [Nordcraft documents dash grouping](https://docs.nordcraft.com/components/create-a-component#create-from-scratch). Inspect the editor sidebar with two approved sibling names such as nk-test-card and nk-test-card-header. Record the actual nesting and any deviations before standardizing. Do not infer nesting from filenames. No test components created here.

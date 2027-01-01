@@ -4,7 +4,7 @@
 
 ## Nordcraft bootstrap (NOR-34)
 
-Copy the [project instruction text](project-instructions.md) into the authoring project's always-loaded instructions, preserving unrelated rules. Start a fresh session and confirm the rule is present and a discovery-only request produces a matrix before permitting implementation. Record project, branch and evidence. Neither GitHub nor this guide installs or enforces instructions.
+Open [nk-agent-guide](https://editor.nordcraft.com/projects/b82c24dd/branches/start/components/nk-agent-guide) and use its starter prompt in each new chat. The component is a manual reference, not an automatic instruction loader. It intentionally has no page instances; the unused-component warning is expected. Do not add it to Homepage. Compare its text with [the source](project-instructions.md) after changes. Reconcile differences manually and update draft status and source link after approval. Test discovery without edits using the profile checklist.
 
 ## Workflow pin and scope
 
@@ -38,7 +38,7 @@ For each confirmed entry under [registry](../../registry/), record a unique immu
 
 ## Exceptions and review
 
-Before creating, explain why existing options and extensions fail, who owns behavior and what dependencies are needed. For exceptions, record the affected ID, alternatives, risk, mitigation, owner, approver, review date or removal trigger and tests in a linked decision. Require explicit owner approval before implementation of public changes, dependencies or exceptions. Revisit on upgrade. Block release on failed checks unless explicitly accepted and documented.
+Before creating, explain why existing options and extensions fail, who owns behavior and what dependencies are needed. For exceptions, record the affected ID, alternatives, risk, mitigation, owner, approver, review date or removal trigger and tests in a linked decision. Require explicit owner approval before implementation of public changes, dependencies or exceptions. Revisit on upgrade. Block release on failed checks unless explicitly accepted and documented. 
 
 - [ ] Architecture: compare the matrix to actual component instances, not matching tokens; no private internals or duplicate focus logic.
 - [ ] Technical: validate contracts, references, installed dependencies and scenarios.
