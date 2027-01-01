@@ -18,9 +18,16 @@ The tester reported all 12 checks passed in the guided manual run. These are not
 
 This checks observable behavior, not listener counts, teardown while open, portal DOM placement or WCAG conformance.
 
-## Comparison still needed
+## A — Direct Spark: Passed
 
-A (direct Spark parent) has Light click evidence for `isOpen=true` then `isOpen=false` and transition completion. Do not transfer D's manual results to A. Repeat in Light and Dark separately, checking positioning and recording the actual event payloads per layer. Clear logs between runs. Check expanded state and controls target while open, plus one open and close per activation. The existing screenshots do not show full payloads.
+The tester confirmed both manual runs separately from the Nordkit run.
+
+| Starting theme | Result | Evidence |
+| --- | --- | --- |
+| Light | Passed | Manual confirmation; Light click logs show `onOpenChange` with `isOpen=true` then `isOpen=false` and completed transitions |
+| Dark | Passed | Manual confirmation; no separate Dark trace attached |
+
+Both runs covered Enter and Space, Tab and Shift+Tab containment, nested opening and positioning, Escape and focus restoration, outside dismissal, scroll locking and restoration, switching themes while open and five consecutive open/close cycles. The five historical Light screenshots are not full payload traces or exact counts for these runs.
 
 ## NOR-52 — Button inspection, not activation tests
 
