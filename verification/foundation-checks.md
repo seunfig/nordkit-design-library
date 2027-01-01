@@ -1,6 +1,6 @@
-# Foundations · NOR-46 · interim record
+# Foundations · NOR-46 · interim record · 2027-01-01
 
-Nordcraft Kit `start` · [Playground → Foundations](https://start-nordcraftkit.nordcraft.site/playground) · [parent](https://linear.app/nordkit/issue/NOR-35). Date: see commit. Numbers below are live DOM readings displayed in editor captures, not production browser sign-off. OS Dark, root Dark, standard motion, non-coarse pointer. No keyboard or touch input synthesized. Browser and OS versions unknown.
+Nordcraft Kit `start` · [Playground → Foundations](https://start-nordcraftkit.nordcraft.site/playground) · [parent](https://linear.app/nordkit/issue/NOR-35). Live DOM readings displayed in editor captures, not production browser sign-off. OS Dark, root Dark, standard motion, non-coarse pointer. No keyboard or touch input synthesized. Browser and OS versions unknown.
 
 ## Structural review
 
@@ -8,20 +8,20 @@ Nordcraft Kit `start` · [Playground → Foundations](https://start-nordcraftkit
 
 ## Geometry and visual evidence
 
-Outer CSS heights, both Light and Dark. The specimen uses one border box. Disclosure uses a centered transparent child for a measurable target. The target height does not establish physical activation.
+Outer CSS heights, both Light and Dark. The specimen uses one border box. Disclosure uses a centered transparent child for a measurable target. Height does not establish physical activation. Only transcribed readings count as measured here.
 
 | Width | Density | Expected | Title / disclosure / reusable input | Target |
 |---|---|---:|---|---:|
 |639|Default|36|36 / 36 / 36|44|
-|640|Default|32|32 / 32 / 32|44|
-|639|Compact, simulated invalid|32|32 / 32 / 32|44|
-|640|Compact|28|28 / 28 / 28|44|
+|640|Default|32|confirm in browser|—|
+|639|Compact|32|confirm in browser|—|
+|640|Compact, simulated invalid|28|28 / 28 / 28|44|
 
-No sampled overflow reported. Stacked samples near 40rem; two columns at 1080px. Loaded face inventory: Inter 400/500/600, DM Mono 400/500. Not proof of glyph selection.
+No sampled overflow reported for the two recorded combinations. Stacked samples near 40rem. Loaded face inventory: Inter 400/500/600, DM Mono 400/500. Not proof of glyph selection.
 
 ## Contrast evidence
 
-639/640 default, resting. Approximate sRGB ratios from computed flat layers composited on canvas, not pixels or a WCAG audit. Text threshold 4.5, edge/outline 3. No gradients, shadows or antialiasing measured. Status text is on the popover, not on matching solid fills.
+639 default, resting unless specified. Approximate sRGB ratios from computed flat layers composited on canvas, not pixels or a WCAG audit. Text threshold 4.5, edge/outline 3. No gradients, shadows or antialiasing measured. Status text is on the popover, not on matching solid fills.
 
 | Sample | Light | Dark |
 |---|---:|---:|
@@ -31,7 +31,7 @@ No sampled overflow reported. Stacked samples near 40rem; two columns at 1080px.
 |Input outer edge against card|3.90|5.90|
 |Success / info|5.36 / 6.83|8.88 / 6.52|
 |Warning / error|5.03 / 6.42|10.00 / 5.96|
-|Simulated invalid outline at 639 compact|15.13|15.78|
+|Simulated invalid outline at 640 compact|15.13|15.80|
 
 ## Outstanding evidence
 
