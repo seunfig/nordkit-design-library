@@ -2,6 +2,10 @@
 
 Proposed pin: [cosscom/ui at aede69db2617f2db280be19bc2628630eafe0517](https://github.com/cosscom/ui/tree/aede69db2617f2db280be19bc2628630eafe0517) · [unchanged mirror](https://github.com/seunfig/ui/tree/aede69db2617f2db280be19bc2628630eafe0517). Approval and merge of this record adopt the pin. Never follow a moving branch automatically. For an upgrade, review the source, examples, asset terms and acceptance checks together in a new PR.
 
+## Nordkit typography
+
+Use **Inter** for headings, body text, labels and controls in Cape and Nordcraft. Use **DM Mono** for code and other monospaced text. This intentionally replaces the coss preset’s Geist Mono. Check line wrapping and alignment with the Nordkit fonts loaded.
+
 ## What to compare
 
 [Introduction](https://github.com/cosscom/ui/blob/aede69db2617f2db280be19bc2628630eafe0517/apps/ui/content/docs/%28root%29/index.mdx) distinguishes primitives, composed particles and API integrations. Use the current registry, not legacy Origin. Recreate the composition with editable Cape instances and functional Nordcraft components. React, Base UI and Tailwind are not runtime requirements. This is source review, not evidence of rendered parity.
@@ -27,6 +31,6 @@ Vertical stack, 8px gap, medium label, linked Input, optional 12px muted descrip
 ## Distribution checks
 
 - Ship [the full MIT notice](coss-ui-LICENSE.txt) with every copy or substantial adaptation, including exported design or component bundles where applicable. [Original](https://github.com/cosscom/ui/blob/aede69db2617f2db280be19bc2628630eafe0517/LICENSE). This is not a license choice for Nordkit.
-- The preset uses [Inter](https://github.com/rsms/inter/blob/353b61b9f4430d5f420d56605a6e7993e0941470/LICENSE.txt) and [Geist Mono](https://github.com/vercel/geist-font/blob/d07fbc10040381664adb11ca590ba9402ee1914c/OFL.txt). Both projects use SIL OFL 1.1. For redistribution retain matching copyright and OFL text, keep fonts under OFL, respect reserved names for modifications and do not sell fonts alone. The [site font package](https://github.com/cosscom/ui/tree/aede69db2617f2db280be19bc2628630eafe0517/packages/ui/src/fonts) instead includes Cal Sans 2.010 and Paper Mono. No independent redistribution terms verified for those binaries; exclude them. Document any text metric differences.
+- Nordkit uses [Inter](https://github.com/rsms/inter/blob/353b61b9f4430d5f420d56605a6e7993e0941470/LICENSE.txt) and [DM Mono](https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/dmmono/OFL.txt). Both projects use SIL OFL 1.1. For redistribution retain matching copyright and OFL text, keep fonts under OFL, respect reserved names for modifications and do not sell fonts alone. The [site font package](https://github.com/cosscom/ui/tree/aede69db2617f2db280be19bc2628630eafe0517/packages/ui/src/fonts) instead includes Cal Sans 2.010 and Paper Mono. No independent redistribution terms verified for those binaries; exclude them. Document any text metric differences.
 - Spinner and Card example reference Lucide Loader2 and CircleAlert. [Lucide license](https://github.com/lucide-icons/lucide/blob/3a60c05e8923a2a8467d197a3d1d8ab0adc75ae1/LICENSE) combines ISC and MIT for listed Feather derivatives. Preserve the complete matching license including both notices if importing icons; check aliases and actual version before shipping.
 - No images needed for these four examples. Exclude affectUI screenshots, marks and unverified media. No assets bundled here. Before importing any asset record its exact source/version, rights and notice location in the release; check both platform exports.
