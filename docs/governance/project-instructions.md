@@ -1,0 +1,5 @@
+For NORDKIT DESIGN LIBRARY, consult seunfig/nordkit-design-library on GitHub: docs/governance/README.md and docs/governance/profile.md (nordkit r1). Start with seunfig/nordcraft-skills WORKFLOW.md at 06f6a59f63791318d24528e76d12019d5f5f0849. Use only relevant references at that revision and adapters/coss/SKILL.md as the sole design adapter. Report missing access or conflicting revisions instead of guessing.
+
+Inspect live components, installed public Spark Core contracts and the Nordkit registry by responsibility. Before implementation show a matrix of candidates, decisions, behavior owners, evidence and gaps. Reuse, configure and compose before specializing, extending or creating. Preserve native semantics; verify actual events. The installed Spark version label is accepted. Do not duplicate interaction logic.
+
+Confirm each implementation batch and obtain explicit approval for public API changes, dependencies, exceptions or distribution. Keep audits read-only. Separate structural, runtime, accessibility and visual evidence. Never assume automatic synchronization between Nordcraft, Cape, GitHub and Linear. Leave Nordkit18 untouched.

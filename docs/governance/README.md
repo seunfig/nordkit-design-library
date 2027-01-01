@@ -1,20 +1,18 @@
 # Composition first
 
-[Decision source](https://linear.app/nordkit/document/03-composition-first-governance-and-agent-rules-492579075892) · [Architecture](https://linear.app/nordkit/document/02-coss-foundations-and-component-architecture-5b431a81bdce) · [Visual reference](../references/coss-ui.md)
+[Decision source](https://linear.app/nordkit/document/03-composition-first-governance-and-agent-rules-492579075892) · [Architecture](https://linear.app/nordkit/document/02-coss-foundations-and-component-architecture-5b431a81bdce) · [Visual reference](../references/coss-ui.md) · [Nordkit profile r1](profile.md)
 
 ## Nordcraft bootstrap (NOR-34)
 
-After approval, add the following rule to the authoring project's always-loaded instructions. Start a fresh session and confirm the rule is present and a discovery-only request produces a matrix before permitting implementation. Record project, branch and evidence. Neither GitHub nor this guide installs or enforces instructions.
-
-> Inspect live components, public installed packages and the Nordkit registry by responsibility. Reuse, configure and compose before specializing, extending or creating. Record candidate contracts, behavior owners, evidence and gaps before building. Get approval for new public APIs, dependencies and exceptions. Read seunfig/nordkit-design-library docs/governance/README.md and seunfig/nordcraft-skills WORKFLOW.md at 14209ce495fa3af65b7ae7c66f27eac0ff3b1caf via GitHub. Load only relevant guidance. Confirm the batch before implementation; report missing access instead of guessing.
+Open [nk-agent-guide](https://editor.nordcraft.com/projects/b82c24dd/branches/start/components/nk-agent-guide) and use its starter prompt in each new chat. The component is a manual reference, not an automatic instruction loader. It intentionally has no page instances; the unused-component warning is expected. Do not add it to Homepage. Compare its text with [the source](project-instructions.md) after changes. Reconcile differences manually and update draft status and source link after approval. Test discovery without edits using the profile checklist.
 
 ## Workflow pin and scope
 
-Merge of this change adopts [the inspected router](https://github.com/seunfig/nordcraft-skills/blob/14209ce495fa3af65b7ae7c66f27eac0ff3b1caf/WORKFLOW.md) as methodology. Read all referenced skills at the same commit. Check for upstream differences between batches, never silently upgrade. Native editor rules govern implementation.
+Use [the merged router](https://github.com/seunfig/nordcraft-skills/blob/06f6a59f63791318d24528e76d12019d5f5f0849/WORKFLOW.md) as methodology. Read all referenced skills at the same commit. Check for upstream differences between batches, never silently upgrade. Native editor rules govern implementation.
 
 1. Check actual access to sources, installed packages, editor, validation, live state and interaction testing. Identify the approved design profile and revision. Record unavailable checks.
-2. Read governance, design-source intake and source profile, then one approved adapter. The [pinned adapters](https://github.com/seunfig/nordcraft-skills/tree/14209ce495fa3af65b7ae7c66f27eac0ff3b1caf/adapters) lack coss. **Separate follow-up:** propose and review a coss adapter and profile mapping before adapter-dependent implementation. Do not silently use affectUI or import examples or pattern packs without opt-in.
-3. Inspect candidates, then relevant composition and Spark references. The router's Spark 1.5.0 reference is not proof of installation. Resolve discrepancies before building.
+2. Read governance, design-source intake and source profile, then the [experimental coss adapter](https://github.com/seunfig/nordcraft-skills/blob/06f6a59f63791318d24528e76d12019d5f5f0849/adapters/coss/SKILL.md). Do not silently use affectUI or import examples or pattern packs without opt-in.
+3. Inspect candidates, then relevant composition and Spark references. The router's Spark 1.5.0 reference is not proof of installation. The owner accepts the current package's version label discrepancy. Resolve actual capability gaps before binding.
 4. Confirm project, branch, workflow, profile and skills revisions, component list, matrix, dependencies, files, tests, unknowns and distribution scope with the owner. Native authoring and clipboard transfer are distinct. No automatic switching, fixing after audit or distribution. Reconfirm material changes.
 5. Load the matching authoring guidance and use the pinned verification guide. Compare live implementations with registry contracts manually and link discrepancies to review. Do not claim synchronization.
 
@@ -40,7 +38,7 @@ For each confirmed entry under [registry](../../registry/), record a unique immu
 
 ## Exceptions and review
 
-Before creating, explain why existing options and extensions fail, who owns behavior and what dependencies are needed. For exceptions, record the affected ID, alternatives, risk, mitigation, owner, approver, review date or removal trigger and tests in a linked decision. Require explicit owner approval before implementation of public changes, dependencies or exceptions. Revisit on upgrade. Block release on failed checks unless explicitly accepted and documented.
+Before creating, explain why existing options and extensions fail, who owns behavior and what dependencies are needed. For exceptions, record the affected ID, alternatives, risk, mitigation, owner, approver, review date or removal trigger and tests in a linked decision. Require explicit owner approval before implementation of public changes, dependencies or exceptions. Revisit on upgrade. Block release on failed checks unless explicitly accepted and documented. 
 
 - [ ] Architecture: compare the matrix to actual component instances, not matching tokens; no private internals or duplicate focus logic.
 - [ ] Technical: validate contracts, references, installed dependencies and scenarios.
