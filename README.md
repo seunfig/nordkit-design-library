@@ -24,6 +24,17 @@ Nordkit is not a React library, a Tailwind implementation, a conventional npm co
 
 Foundations → Behavior Primitives → Components → Particles → Blocks → Screens → Templates
 
+## Repository map
+
+- `docs/product/`: vision and scope.
+- `docs/architecture/`: engineering principles and system boundaries.
+- `docs/decisions/`: architecture decision records.
+- `docs/references/`: pinned design sources and licensing records.
+- `docs/governance/`: contribution and composition rules.
+- `registry/`: future machine-readable design system inventory, grouped into `foundations/`, `components/`, `particles/`, `blocks/`, `screens/`, and `templates/`.
+- `verification/`: real evidence, test results, and limitations.
+- `releases/`: version history and migration information.
+
 ## Status
 
 This document describes intended architecture, not implemented features. Editable distribution, automatic dependency resolution, and GitHub synchronization remain unverified.
