@@ -10,20 +10,20 @@ Nordkit DL `start` matched `main` at review, not proof of the original edit bran
 
 ## Geometry and visual checks
 
-[06D evidence](https://linear.app/nordkit/issue/NOR-43). Outer CSS heights in both pinned modes, including borders. Title uses one border box. Disclosure is native, not the reusable Button. Target measures its centered transparent child, not all controls. Panel readings used a non-coarse pointer. A dash means unrecorded, not zero.
+[06D evidence](https://linear.app/nordkit/issue/NOR-43). Outer CSS heights in both pinned modes, including borders. Title uses one border box. Disclosure is native, not the reusable Button. Target measures its centered transparent child, not all controls. Panel readings used a non-coarse pointer.
 
 | CSS viewport | Density and state | Expected | Title / disclosure / UI input | Target | Sample overflow | Source |
 |---:|---|---:|---|---:|---|---|
-| 639 | Default, resting | 36 | 36 / 36 / 36 | 44 | No | Original panel |
-| 640 | Default, resting | 32 | ~32 / 32 / — | — | — | 06D snapshots only |
+| 639 | Default, resting | 36 | 36 / 36 / 36 | 44 | No | Original panel and [repeat](https://editor.nordcraft.com/cdn-cgi/imagedelivery/ZIty0Vhmkm0nD-fBKJrTZQ/4e1dfc04-3bd3-4074-c8e2-7250b777e000/public) |
+| 640 | Default, resting | 32 | 32 / 32 / 32 | 44 | No | [Light shell](https://editor.nordcraft.com/cdn-cgi/imagedelivery/ZIty0Vhmkm0nD-fBKJrTZQ/df52b1af-40b4-4418-f34f-0f7184e4d400/public) · [Dark shell](https://editor.nordcraft.com/cdn-cgi/imagedelivery/ZIty0Vhmkm0nD-fBKJrTZQ/540916b7-e992-4925-d037-327bd49a9400/public) |
 | 639 | Compact, resting, reduced motion | 32 | 32 / 32 / 32 | 44 | No | Jan 2, 00:02:08 |
 | 639 | Compact, simulated focused invalid | 32 | 32 / 32 / 32 | 44 | No | Jan 1, 23:56:01 |
 | 640 | Compact, simulated focused invalid | 28 | 28 / 28 / 28 | 44 | No | Original panel |
 | 900 | Default, resting, Chrome 200% | 32 | 32 / 32 / 32 | 44 | No | Jan 2, 00:20:30 and unobstructed view |
 
-The stacked 639px samples and side-by-side 1820px Compact samples show wrapping and separation between modes. At 1820px the playground shell changes while the specimens stay pinned; both annotated views report OS Dark / root Dark. This is not by itself proof of OS switching. See [06B](https://linear.app/nordkit/issue/NOR-44) for the separate manual check.
+**Geometry passes for all four width/density combinations.** Across the 40rem breakpoint each measured control drops by 4px in both modes. The Default canvas captures report standard motion, OS Dark and root Dark; browser zoom and document font size are not independently visible. Compact comparison uses the same simulated invalid state at both widths, not a 640px Resting test.
 
-**Remaining geometry evidence:** at 100% zoom, 16px browser default and document root, capture 640 CSS px, Default, Resting. Record the environment line, both mode panels, all three heights, target and overflow. The breakpoint is 40rem. Neither 639 Compact nor 900 Default proves 640 Default, even though all expect 32px.
+The stacked 639/640px samples and side-by-side 1820px Compact samples show wrapping and separation between modes. At 1820px the playground shell changes while the specimens stay pinned; both annotated views report OS Dark / root Dark. This is not by itself proof of OS switching. See [06B](https://linear.app/nordkit/issue/NOR-44) for the separate manual check.
 
 ## Runtime and visual acceptance
 
@@ -47,8 +47,12 @@ Ratios to 1 from computed flat layers composited on an sRGB canvas. Resting samp
 | Success / info | 5.36 / 6.83 | 8.88 / 6.52 |
 | Warning / error | 5.03 / 6.42 | 10.00 / 5.96 |
 
-Reported samples exceed the panel thresholds (text 4.5, edge/outline 3). No numeric placeholder result or live keyboard outline ratio. Gradients, shadows, antialiasing and group opacity are not assessed. Independent contrast verification remains open.
+Independent token spot check, not a second browser run: neutral 800, 50 and 100 have zero chroma and OKLCH lightness 0.269, 0.985 and 0.970. Cubing lightness and encoding to 8-bit sRGB gives gray channels 38, 250 and 245. Their linearized luminances are approximately 0.01938, 0.95597 and 0.91310. Dividing the lighter luminance plus 0.05 by the darker plus 0.05 reproduces both primary button ratios and 15.13 for neutral 800 on white.
 
-## Handoff
+Reported samples exceed the panel thresholds (text 4.5, edge/outline 3). No numeric placeholder result or live keyboard outline ratio. Gradients, shadows, antialiasing and group opacity are not assessed. The spot check does not independently verify composited edges or status colors.
 
-Review the missing panel evidence, cross-platform mapping and [distribution notices](../docs/references/tailwindcss.md) before sign-off. [06F](https://linear.app/nordkit/issue/NOR-41) approves contracts, not runtime integration. [NOR-37](https://linear.app/nordkit/issue/NOR-37) owns actual form submit/reset, validation associations, integrated keyboard navigation, loading, error and control reuse checks. No repeat of [Dialog](https://linear.app/nordkit/issue/NOR-36) required here.
+## Closure review and handoff
+
+Recommend accepting the sampled foundation record for handoff. [06A](https://linear.app/nordkit/issue/NOR-39) covers the 244 primitives within the current 339-token inventory. The linked 06B–E records and panel results address the previously missing runtime checks. [06F](https://linear.app/nordkit/issue/NOR-41) approves contracts, not runtime integration. [NOR-37](https://linear.app/nordkit/issue/NOR-37) owns actual form submit/reset, validation associations, integrated keyboard navigation, loading, error and control reuse checks. No repeat of [Dialog](https://linear.app/nordkit/issue/NOR-36) required here.
+
+Keep the contrast limitations above explicit. Cross-platform names are mapped by convention, not verified against Cape. [Tailwind provenance and MIT notices](../docs/references/tailwindcss.md) are recorded; confirm inclusion in applicable shipped artifacts before distribution. This recommendation does not close Linear issues or authorize a release.
