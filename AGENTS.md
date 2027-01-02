@@ -4,10 +4,10 @@ Inspect the live project, installed public dependencies and registry by responsi
 
 For Nordcraft work follow the pinned workflow and confirmation steps in that guide. Do not treat repository files as permission to edit, install or release. Keep project inventory here, not in the shared skills repository.
 
-## Consumer audit skills
+## Fresh-project onboarding · release candidate
 
-- [Transfer audit](skills/nordkit-transfer-audit/SKILL.md): compare pasted source and check Spark dependency reconnection after an owner intervention.
-- [Foundations audit](skills/nordkit-foundations-audit/SKILL.md): trace theme aliases, check consumer collisions and verify rendered fonts.
-- [Foundation installation preview](skills/nordkit-foundations-install/SKILL.md): experimental, read-only baseline and conflict report under the [09C.2 proposal](docs/architecture/09c2-foundations.md). Cannot apply or migrate.
+1. Ask the editor AI to [set up the entire grouped theme](skills/nordkit-foundations-install/SKILL.md). Preview first; approve only the exact sandbox diff. No manual token entry, legacy migration or component-specific subset.
+2. [Audit the theme](skills/nordkit-foundations-audit/SKILL.md) read-only. Verify both modes, native editor grouping and a second preview with zero changes.
+3. Only then install Spark Core separately. Copy the desired editable components and use the [transfer audit](skills/nordkit-transfer-audit/SKILL.md) to check bindings and behavior.
 
-All three are read-only. Provide the relevant skill and baseline to the consumer agent if it cannot access this repository. Example: “Use the Nordkit transfer audit for 09B on the existing Button. Compare against my 09A report. Report only; do not repair.”
+Provide a commit-pinned skill link to the consumer agent; automatic discovery is not assumed. The original 09C.2 preview and single-file format were proposals. The grouped RC is a sandbox experiment, not a production release.

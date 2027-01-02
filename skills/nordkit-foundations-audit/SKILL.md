@@ -1,31 +1,24 @@
 ---
 name: nordkit-foundations-audit
-description: Trace Nordkit theme dependencies, Light and Dark aliases, font use and consumer naming collisions in Nordcraft. Use before or after foundation setup, without modifying the project.
+description: Independently verify native Nordkit theme grouping, aliases, Light and Dark values, fonts, repeat setup and collision safety. Read-only.
 ---
 
 # Audit Nordkit foundations
 
-Use the [pinned workflow](../../docs/governance/README.md). For missing components or events see [transfer audit](../nordkit-transfer-audit/SKILL.md). Inspect only authorized evidence. Do not install, migrate, rename, overwrite, inject CSS, create branches or publish. Report findings in chat.
+Use [governance](../../docs/governance/README.md) and authorized evidence only. Never install, migrate, edit, create branches, publish or share private snapshots. For Spark resolution use the [transfer audit](../nordkit-transfer-audit/SKILL.md).
 
-## Establish scope
+## Full-theme check before Spark
 
-Record project, branch, component revision, theme generation, active scope, available variants, source and consumer snapshots and any owner intervention. Separate editor canvas, page runtime and isolated previews. Flag unavailable evidence. Never substitute authoring screenshots for consumer measurements.
+1. Record project, branch, revision, approval scope, before/after evidence and intervention history. Inspect metadata, fonts and theme definitions separately. Legacy warning or untyped scheme: inventory only. DL TEST/start regression: 115 legacy values (90 colors, six shadows, ten sizes, nine weights), dark scheme, Inter, zero Nordkit names. A fonts-only full read can hide all 115. Missing baseline means preservation unknown.
+2. Independently load the three JSON files at `62530c8d2a1b8fdf55b2f634450b43061a705d3b` in [the RC directory](https://github.com/seunfig/nordkit-design-library/tree/62530c8d2a1b8fdf55b2f634450b43061a705d3b/foundations/1.0.0-rc.1). Use only the decoding rules in [installer section 2](../nordkit-foundations-install/SKILL.md); never run its apply stage. Missing or truncated data blocks parity claims.
+3. Split actual names on double dashes and compare the complete path set with decoded paths, including case. Expect one nk root with palette 244, color 40, type 15, space 14, shadow 8, radius 6, size 5, layout 3, border/focus/motion/opacity 2 each, input/effect 1 each. Verify all 22 scales plus base, and nested semantic groups. Report extra, missing, flattened and misplaced names even if total counts agree. Check the editor tree and style picker separately via owner evidence when inaccessible. Examples: nk → palette → neutral → 800; nk → color → action → primary-foreground; nk → space → 1-5; nk → type → family → sans. A page screenshot cannot prove grouping.
+4. Compare every syntax, initial value, inheritance flag, description and explicit value in both modes. Check 345 unique names, 690 values, 38 unequal pairs, 16 descriptions, Light default and Light/Dark preferences. Compare aliases literally as well as recursively. Detect cycles using an active path per mode. Verify outline → popover in Light and outline → input surface in Dark, radius md → base minus 2px, and edge shadow direction. A fallback or computed match is not definition parity.
+5. Compare font provider, family, type, URLs, weights and styles for all 23 registrations. Separate registration, loading and rendered face. Compare unrelated settings and package usage before and after, including mismatched fallback colors and references without fallbacks. No unrelated edits. Repeat a read-only comparison: zero proposed changes and no new commit required. Existing collisions must be reported, never repaired.
 
-## Trace dependencies
+## Component checks after package setup
 
-1. Traverse actual component instances and conditional descendants. Collect distinct theme references from static styles, dynamic formulas, responsive rules, interaction states and canvas styles. Flag computed names that cannot be enumerated. Separate local custom properties, inherited runtime values and project tokens; include any global references used by local properties.
-2. For each direct reference resolve the effective base plus overrides independently for Light and Dark. Follow every alias and nested expression to primitives. Track the active path per theme to catch cycles; reuse completed paths. Record fallbacks separately: a visible fallback is not a restored definition. Mark missing definitions, invalid chains, unsupported variants and unknown external injection distinctly.
-3. Compare source and consumer chains. Count unique direct references, missing direct definitions, transitive-only dependencies and fully resolved roots separately. Do not invent a downstream graph when the source is unavailable. A candidate minimal palette is the union of reachable dependencies across themes and states, not the direct list. Do not claim safe omission without a controlled comparison.
-4. For collision testing compare owner-provided clean and conflicting branches against their own pre-install snapshots. Identify same-name/same-value, same-name/different-value, changed alias targets, renamed references and overwritten consumer values. Check existing non-Nordkit consumers too. If conflicts exist, report affected uses and request a decision; never silently replace consumer values. Without before evidence mark preservation unknown.
+Traverse actual conditional instances. Include dynamic styles, interaction states, canvas, responsive rules and theme references inside local properties. Flag computed names and external injection. Distinguish missing direct definitions from missing transitive dependencies. Button regression: 43 direct, 13 transitive-only, 51 per mode and 56 combined at the audited source revision. Without a source graph do not infer indirect counts. Do not require Button for the pre-package audit.
 
-## Verify actual output
+Compare equivalent Light and Dark states, requested and rendered fonts, visual control vs actual touch target, zoom, pointer type, overflow, focus and reduced motion. At 639/640 CSS px check nominal default 36/32px separately from any 44px minimum. Never infer activation or source fidelity from validation or a still image.
 
-- Distinguish font registration, token mapping, requested weight, network loading and actual rendered face. Use rendered-font evidence for the specific element. Do not assume every registered family is required by every control.
-- Compare equivalent states in Light and Dark. For the Phase 09 Button reference check default height at 639px and 640px (36px and 32px respectively). Record viewport, zoom, pointer type and whether measuring the visual control or touch target. Check focus, disabled, loading, overflow and reduced motion only where evidence permits. A static capture cannot establish interaction.
-- Missing validator warnings do not prove token resolution. When capture fails, leave visual output NOT VERIFIED.
-
-## Return
-
-Report `Token | Scope | Source chain | Consumer Light | Consumer Dark | Status | Evidence`, dependency totals, collision findings, fonts, measured output, limitations and the smallest next isolated check. Distinguish FAIL from BLOCKED and NOT VERIFIED.
-
-**Regression case (09A owner report):** 43 direct Button references, zero matching project definitions, legacy theme, Inter registered, rendered face unknown. Expected: 43 missing direct definitions, no inferred transitive count, no proof of Inter transfer, no verified collision or visual pass. Recompute for every new target.
+Return `Check | Expected | Actual | Status | Evidence`, divergences by path and mode, blockers and next isolated check. Use PASS, FAIL, BLOCKED or NOT VERIFIED per check. Missing screenshots are not visual passes.
